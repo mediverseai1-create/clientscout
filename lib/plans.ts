@@ -1,0 +1,16 @@
+// Credit limits must match consume_ai_credit() in supabase/schema.sql.
+export const plans = {
+  free: { name: "Free", credits: 50 }, outbound: { name: "Outbound Scout", credits: 2000 },
+  inbound: { name: "Inbound Scout", credits: 2000 }, bundle: { name: "Outbound + Inbound", credits: 5000 },
+} as const;
+export type PlanKey = keyof typeof plans;
+export const payLinks: Partial<Record<PlanKey, string | undefined>> = {
+  outbound: process.env.NEXT_PUBLIC_PAY_LINK_OUTBOUND,
+  bundle: process.env.NEXT_PUBLIC_PAY_LINK_BUNDLE,
+  inbound: process.env.NEXT_PUBLIC_PAY_LINK_INBOUND,
+};
+export const offers = [
+  { key: "outbound" as const, who: ["nova"] as const, title: "Outbound Scout", text: "Research and drafting for cold, warm and reactivation plays.", head: "What Nova does:", points: ["Scores leads with reasons", "Plans multi-step campaigns", "Drafts email and LinkedIn messages", "Suggests replies", "Writes call talking points"] },
+  { key: "bundle" as const, who: ["nova", "miles"] as const, title: "Outbound + Inbound", text: "Both scouts working from the same knowledge and lead records.", head: "Together:", points: ["Miles answers website visitors", "Chats become lead records", "Nova drafts the follow-up", "Shared knowledge base", "Highest AI credit limit"] },
+  { key: "inbound" as const, who: ["miles"] as const, title: "Inbound Scout", text: "Turns website questions into qualified conversations.", head: "What Miles does:", points: ["Answers from your knowledge", "Qualifies against your rules", "Captures contact details", "Shares your booking link", "Works around the clock"] },
+];
