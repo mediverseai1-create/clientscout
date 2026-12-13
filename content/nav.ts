@@ -5,7 +5,7 @@ export const menus: Menu[] = [
   { label: "Outbound Scout",
     feature: { side: "left", kicker: "Nova", who: "nova", title: "Outbound Scout", text: "Nova analyzes your accounts, predicts fit, drafts outreach and decides the next step. Your team approves and closes.", href: "/outbound-scout" },
     columns: [
-      { title: "Find buyers", items: [["Lead workspace","The companies and people who fit, in one list.","/lead-database"],["Local prospects","Organise the local businesses you want to win.","/local-leads"],["Enrichment","Turn thin records into useful context.","/enrichment"],["Signals","Act on the events that open a buying window.","/signals"],["Website visitors","Follow interest on your own site.","/website-visitors"]] },
+      { title: "Find buyers", items: [["Lead workspace","The companies and people who fit, in one list.","/lead-database"],["Local prospects","Organize the local businesses you want to win.","/local-leads"],["Enrichment","Turn thin records into useful context.","/enrichment"],["Signals","Act on the events that open a buying window.","/signals"],["Website visitors","Follow interest on your own site.","/website-visitors"]] },
       { title: "Run outbound", items: [["Campaigns & plays","Sequences built around a clear motion.","/campaigns"],["Ad copy studio","Matching ad copy for the same audience.","/ad-studio"],["Call desk","Talking points and notes for every call.","/call-desk"],["Meeting booking","Convert intent into scheduled meetings.","/meetings"]] },
     ] },
   { label: "Inbound Scout",

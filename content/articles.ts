@@ -4,12 +4,12 @@ export const posts: Record<string, Article> = {
   "what-is-an-ai-sales-scout": { title: "What is an AI sales scout?", summary: "Where software helps in prospecting, and where a person still has to decide.", body: `A sales scout does the preparation: who to contact, why now, and what to say first. It is useful because preparation is the part that gets skipped when the week fills up.
 
 ## What it can do well
-- Summarise what you already know about an account
+- Summarize what you already know about an account
 - Rank a list against a written customer profile
 - Produce a first draft you can edit
 
 ## What it should not do
-It should not invent facts about a prospect, promise things your product cannot do, or decide on its own who gets contacted. Those are judgement calls with legal and reputational weight.
+It should not invent facts about a prospect, promise things your product cannot do, or decide on its own who gets contacted. Those are judgment calls with legal and reputational weight.
 
 The practical test: would you be comfortable if the recipient saw how the message was produced?` },
   "cold-email-first-line": { title: "A first-line checklist for cold email", summary: "Five checks before anything leaves your outbox.", body: `The first line decides whether the second is read.
