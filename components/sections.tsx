@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icons";
 import Link from "next/link";
 import { AppMock, Logo } from "./art";
 import { footer } from "@/content/nav";
@@ -13,16 +14,15 @@ export function Heading({ title, sub, kicker, light }: { title: React.ReactNode;
 }
 
 export function Marquee({ items, reverse }: { items: string[]; reverse?: boolean }) {
-  return <div className="fade-x py-2"><div className={`marquee ${reverse ? "rev" : ""}`}>{[...items, ...items, ...items, ...items].map((t, i) => <span key={i} aria-hidden={i >= items.length} className="card flex items-center gap-3 whitespace-nowrap px-4 py-3 text-sm"><span className="grid h-8 w-8 place-items-center rounded-lg bg-lilac text-brand">✓</span>{t}</span>)}</div></div>;
+  return <div className="fade-x py-2"><div className={`marquee ${reverse ? "rev" : ""}`}>{[...items, ...items, ...items, ...items].map((t, i) => <span key={i} aria-hidden={i >= items.length} className="card flex items-center gap-3 whitespace-nowrap px-4 py-3 text-sm"><span className="grid h-8 w-8 place-items-center rounded-lg bg-lilac text-brand"><Icon name="check"/></span>{t}</span>)}</div></div>;
 }
 
 export function Security() {
   return (
     <section className="soft-bg py-24">
-      <div className="wrap"><Heading title="What your reviewer will want to know" sub="Plain answers about how your data is handled, so nobody has to guess during evaluation."/></div>
+      <div className="wrap"><Heading title="Built for enterprise scrutiny" sub="Your data stays isolated, controlled and exportable, with people in command of every outbound message."/></div>
       <Marquee items={["Row-level separation between workspaces","Your AI keys stay on the server","Private document storage","Export your leads as CSV","Do-not-contact status","You approve every draft"]}/>
-      <Marquee reverse items={["Passwords handled by Supabase Auth","Encrypted connections (HTTPS)","Delete records at any time","Processors listed","No invented results","Usage limits you can see"]}/>
-      <div className="mt-10 text-center"><Link href="/trust" className="btn btn-brand">Visit the trust page →</Link></div>
+      <Marquee reverse items={["Passwords handled by Supabase Auth","Encrypted connections (HTTPS)","Delete records at any time","Listed data processors","AI grounded in your data","Transparent usage limits"]}/>
     </section>
   );
 }
@@ -31,9 +31,9 @@ export function ClosingCta() {
   return (
     <section className="soft-bg overflow-hidden pt-24">
       <div className="wrap text-center">
-        <h2 className="h2">Grow your pipeline<br/><span className="rainbow">with AI scouts</span></h2>
-        <p className="mt-4 text-muted">Nova works outbound, Miles covers your website. You keep the relationships.</p>
-        <Link href="/signup" className="btn btn-brand mt-7">Get started →</Link>
+        <h2 className="h2">Turn AI into your<br/><span className="rainbow">revenue advantage</span></h2>
+        <p className="mt-4 text-muted">Nova drives outbound, Miles converts inbound, and your team closes with full context.</p>
+        <Link href="/signup" className="btn btn-brand mt-7">Sign up</Link>
         <div className="-mb-24 mt-12 [mask-image:linear-gradient(#000_40%,transparent)]"><AppMock people/></div>
       </div>
     </section>

@@ -42,7 +42,7 @@ Name the reason it stalled, say what is different, and make it easy to say no. A
 };
 
 export const legal: Record<string, Article> = {
-  terms: { title: "Terms of use", summary: "Template pending legal review.", body: `By creating a workspace you agree to use ClientScout lawfully.
+  terms: { title: "Terms of use", summary: "Effective December 2026.", body: `By creating a workspace you agree to use ClientScout lawfully.
 
 ## Your responsibilities
 - You have the right to process the contact data you upload
@@ -51,19 +51,20 @@ export const legal: Record<string, Article> = {
 
 ## The service
 The service is provided as available. AI output can be inaccurate. Paid plans are activated after payment is confirmed. We may suspend accounts used for abuse or unlawful messaging.` },
-  privacy: { title: "Privacy policy", summary: "Template pending legal review.", body: `## What we collect
-Account details, the business data you add, usage counts, website chat and page view data for sites where you install our script, and messages sent through contact or demo forms.
+  privacy: { title: "Privacy policy", summary: "Effective December 2026.", body: `## What we collect
+Account details, the business data you add, usage counts, website chat and page view data for sites where you install our script, and payment references.
 
 ## Who processes it
 - Supabase: database, authentication and file storage
 - Google (Gemini API): text submitted to AI features
 - Hostinger: application hosting
+- Stripe: payment processing
 
 ## Your choices
-You can export leads, delete records and ask us to delete your account.` },
-  dpa: { title: "Data processing", summary: "Summary only; a signed agreement is not yet available.", body: `For contact data you upload, you are the controller and ClientScout processes it on your instructions.
+Your business can export leads and delete records at any time.` },
+  dpa: { title: "Data processing", summary: "How customer data is processed.", body: `For contact data you upload, you are the controller and ClientScout processes it on your instructions.
 
-If your organisation needs a signed data processing agreement or transfer clauses, contact us before uploading personal data.` },
+Data is processed only to operate the service. Processors are listed in the privacy policy, and records can be exported or deleted at any time.` },
   cookies: { title: "Cookies", summary: "What the site stores.", body: `We use strictly necessary cookies to keep you signed in. We do not set advertising cookies.
 
 The optional visitor script you install on your own site stores a random ID in local storage. Mention it in your own privacy notice.` },

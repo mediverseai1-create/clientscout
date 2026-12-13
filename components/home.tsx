@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Face, Panel } from "./art";
@@ -13,7 +14,7 @@ export function Playbooks() {
       <div className="mt-3 rounded-2xl bg-white/10 p-7 md:p-12">
         <p className="display text-6xl text-white/40">“</p>
         <p className="display max-w-3xl text-2xl md:text-[30px] md:leading-snug">{s.text}</p>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4"><div><p>{s.role}</p><p className="text-sm text-white/60">Example scenario, not a customer quote</p><Link href="/playbooks" className="btn btn-white btn-sm mt-3">Read the playbooks →</Link></div><span className="display text-4xl">{s.name}</span></div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4"><div><p>{s.role}</p><p className="text-sm text-white/60">Illustrative scenario</p></div><span className="display text-4xl">{s.name}</span></div>
       </div>
     </>
   );
@@ -38,10 +39,10 @@ export function Journey() {
         {journey.map((s, j) => (
           <div key={s.tab} id={`step-${j}`} data-step={j} className="grid items-center gap-8 lg:grid-cols-[2fr_3fr]">
             <div>
-              <div className="mb-6 flex gap-2"><span className="card px-3 py-2 text-brand">{j + 1}</span><span className="card px-3 py-2 text-xs"><b>Jordan Reyes</b><br/><span className="text-muted">VP Sales · Northwind (sample)</span></span></div>
+              <div className="mb-6 flex gap-2"><span className="card px-3 py-2 text-brand">{j + 1}</span><span className="card px-3 py-2 text-xs"><b>Jordan Reyes</b><br/><span className="text-muted">VP Sales, Northwind (sample)</span></span></div>
               <h3 className="text-3xl leading-tight md:text-[34px]">{s.title}</h3>
               <p className="my-5 text-muted">{s.text}</p>
-              <div className="flex flex-wrap gap-2">{s.tags.map((t) => <span key={t} className="card px-3 py-1.5 text-xs">✓ {t}</span>)}</div>
+              <div className="flex flex-wrap gap-2">{s.tags.map((t) => <span key={t} className="card px-3 py-1.5 text-xs"><Icon name="check" className="mr-2 text-brand"/>{t}</span>)}</div>
             </div>
             <Panel title={s.card} sub={s.cardSub} rows={s.rows} tone={j >= 3 ? "mint" : undefined} face={j >= 3 ? "miles" : "nova"}/>
           </div>
@@ -58,7 +59,7 @@ export function StackTabs() {
     <>
       <div role="tablist" className="mb-5 flex gap-2 overflow-x-auto pb-2 lg:grid lg:grid-cols-6">{stack.map((x, j) => <button role="tab" aria-selected={i === j} key={x.tab} onClick={() => set(j)} className={`shrink-0 rounded-lg px-4 py-2.5 text-sm ${i === j ? "bg-brand2 text-white" : "bg-white text-muted"}`}>{x.tab}</button>)}</div>
       <div className="card grid items-center gap-8 p-6 md:p-10 lg:grid-cols-2">
-        <div><p className="mb-3 text-xs font-bold uppercase text-brand">{s.tab}</p><h3 className="text-4xl">{s.title}</h3><p className="my-4 text-muted">{s.text}</p><Link href={s.href} className="btn btn-brand">Explore {s.tab.toLowerCase()} →</Link></div>
+        <div><p className="mb-3 text-xs font-bold uppercase text-brand">{s.tab}</p><h3 className="text-4xl">{s.title}</h3><p className="my-4 text-muted">{s.text}</p><Link href="/signup" className="btn btn-brand">Sign up</Link></div>
         <Panel title={s.title} sub="Sample data" rows={s.rows}/>
       </div>
     </>
@@ -66,6 +67,6 @@ export function StackTabs() {
 }
 
 export function Results() {
-  const cards = [["Founders","Spend the morning on replies, not on building lists.","nova"],["Sales reps","Open every call knowing what was already said.","miles"],["Agencies","Keep knowledge and leads organised for each account.","nova"],["Local services","Answer the website question before they ring someone else.","miles"]] as const;
+  const cards = [["Founders","AI prioritizes the accounts so leadership time goes to closing.","nova"],["Revenue teams","Every call opens with AI-built context and talking points.","miles"],["Agencies","Run every client motion on its own knowledge and rules.","nova"],["Service operators","Capture and qualify demand before a competitor responds.","miles"]] as const;
   return <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{cards.map(([t, d, w]) => <Link key={t} href="/playbooks" className="group overflow-hidden rounded-2xl bg-gradient-to-b from-lilac2 to-brand text-white"><div className="flex justify-center pt-6"><Face who={w} className="h-56 transition-transform group-hover:scale-105"/></div><div className="p-5"><p className="display text-2xl">{t}</p><p className="mt-1 text-sm text-white/80">{d}</p></div></Link>)}</div>;
 }

@@ -18,10 +18,11 @@
     if (text) n.textContent = text;
     return n;
   }
-  var button = el("button", "position:fixed;right:20px;bottom:20px;z-index:2147483646;width:56px;height:56px;border-radius:50%;border:0;background:#4c12a1;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 24px #0004", "\u{1F4AC}");
+  var button = el("button", "position:fixed;right:20px;bottom:20px;z-index:2147483646;width:56px;height:56px;border-radius:50%;border:0;background:#4c12a1;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 24px #0004");
+  button.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   button.setAttribute("aria-label", "Open chat");
   var panel = el("div", "display:none;position:fixed;right:20px;bottom:88px;z-index:2147483646;width:min(360px,calc(100vw - 40px));height:min(500px,70vh);flex-direction:column;background:#fbf9f7;border:1px solid #ddd;border-radius:16px;box-shadow:0 20px 60px #0003;font:14px/1.45 Helvetica,Arial,sans-serif;color:#242326;overflow:hidden");
-  var head = el("div", "padding:14px 16px;background:#4c12a1;color:#fff;font-weight:600", "Miles · AI assistant");
+  var head = el("div", "padding:14px 16px;background:#4c12a1;color:#fff;font-weight:600", "Miles: AI assistant");
   var log = el("div", "flex:1;overflow-y:auto;padding:12px");
   var form = el("form", "display:flex;gap:8px;padding:10px;border-top:1px solid #eee");
   var input = el("input", "flex:1;border:1px solid #ddd;border-radius:8px;padding:9px");

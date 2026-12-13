@@ -59,3 +59,11 @@ Email or LinkedIn sending, a contact database or enrichment provider, telephony 
 - Legal pages in `content/articles.ts` are templates and need review.
 - The chat rate limit is per server process; monthly AI credits are the hard cost cap.
 - Design audit and deliberate differences from the reference: `docs/AUDIT.md`.
+
+## Email links (required before launch)
+
+In the Supabase dashboard:
+
+1. Authentication, URL Configuration: set **Site URL** to the live domain and add `https://YOUR-DOMAIN/auth/callback` to the redirect URLs. Also set `NEXT_PUBLIC_SITE_URL` to the live domain on Hostinger and rebuild.
+2. Authentication, Email Templates: paste `supabase/email-templates/confirm-signup.html` into "Confirm signup" and `reset-password.html` into "Reset password".
+3. Send yourself a sign-up and a reset email and open both links.

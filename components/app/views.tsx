@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { browser } from "@/lib/supabase/client";
@@ -353,7 +354,7 @@ export function Overview() {
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Bars title="Pipeline" data={STATUSES.map((k) => [k, s.leads.filter((l) => l.status === k).length])}/>
-        <div className="card p-5"><h2 className="mb-3 text-xl">Getting started</h2>{todo.map(([t, done, href]) => <Link key={t} href={href} className="flex gap-3 rounded-lg p-2 text-sm hover:bg-lilac"><span className={done ? "text-leaf" : "text-muted"}>{done ? "✓" : "○"}</span>{t}</Link>)}</div>
+        <div className="card p-5"><h2 className="mb-3 text-xl">Getting started</h2>{todo.map(([t, done, href]) => <Link key={t} href={href} className="flex gap-3 rounded-lg p-2 text-sm hover:bg-lilac"><span className={done ? "text-leaf" : "text-muted"}><Icon name={done ? "check" : "circle"}/></span>{t}</Link>)}</div>
       </div>
     </div>
   );
@@ -369,7 +370,7 @@ export function Analytics() {
   });
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3"><Stat label="Sent" value={sent}/><Stat label="Replies logged" value={got}/><Stat label="Replies per sent message" value={sent ? `${Math.round((got / sent) * 100)}%` : "—"}/></div>
+      <div className="grid gap-3 sm:grid-cols-3"><Stat label="Sent" value={sent}/><Stat label="Replies logged" value={got}/><Stat label="Replies per sent message" value={sent ? `${Math.round((got / sent) * 100)}%` : "0%"}/></div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Bars title="Leads added" data={weeks}/>
         <Bars title="Meetings by status" data={["scheduled","held","no_show","cancelled"].map((k) => [k, s.meetings.filter((m) => m.status === k).length])}/>
@@ -405,7 +406,7 @@ export function Billing() {
         return <div key={o.key} className="card p-5"><h3 className="text-xl">{o.title}</h3><p className="my-2 text-sm text-muted">${prices[o.key]} per month · {plans[o.key].credits} AI credits</p>
           {sub.plan === o.key && active ? <p className="text-sm font-bold text-leaf">Your plan</p> : link
             ? <a className="btn btn-brand btn-sm" target="_blank" rel="noreferrer" href={link}>Pay to upgrade</a>
-            : <Link className="btn btn-line btn-sm" href="/contact-us">Talk to sales</Link>}</div>;
+            : <p className="text-sm text-muted">Online checkout is temporarily unavailable.</p>}</div>;
       })}</div>
       <p className="text-sm text-muted">Plans are activated after we confirm your payment; returning from the payment page does not upgrade the account by itself. Quote this reference with your payment: <code className="rounded bg-lilac px-1">{org.id}</code> ({email}).</p>
     </div>

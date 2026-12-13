@@ -21,4 +21,4 @@ export async function proxy(req: NextRequest) {
   const { data: { user } } = await db.auth.getUser();
   return guarded && !user ? toLogin() : res;
 }
-export const config = { matcher: ["/app/:path*", "/login", "/signup", "/reset-password"] };
+export const config = { matcher: ["/app/:path*", "/login", "/signup", "/reset-password", "/checkout"] };

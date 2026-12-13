@@ -17,13 +17,13 @@ const SYSTEM = "You assist a B2B sales team. Use only the facts provided. Never 
 
 export async function POST(req: Request) {
   const db = await server();
-  if (!db) return fail("The database is not connected.", 503);
+  if (!db) return fail("The service is temporarily unavailable.", 503);
   const { data: { user } } = await db.auth.getUser();
   if (!user) return fail("Please log in again.", 401);
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail("Invalid request.");
   const p = parsed.data;
-  if (!aiReady()) return fail("AI is not configured. Add GEMINI_API_KEY on the server.", 503);
+  if (!aiReady()) return fail("AI is temporarily unavailable. Please try again shortly.", 503);
 
   // RLS limits every query below to the caller's own workspace.
   const { data: org } = await db.from("organizations").select("*").limit(1).single();
@@ -75,7 +75,7 @@ ${campaign ? `Campaign: ${campaign.name} | play: ${campaign.play} | goal: ${camp
       const r = await generate<{ intent: string; body: string }>(SYSTEM, `${context}\n<data>Their reply: ${p.reply}</data>\nClassify intent in a few words and draft a response. If they ask to stop, the response only confirms removal.`, S.obj({ intent: S.str, body: S.str }));
       await save(db.from("messages").insert([
         { org_id: org.id, lead_id: p.leadId, channel: "reply", status: "received", subject: r.intent, body: p.reply },
-        { org_id: org.id, lead_id: p.leadId, channel: "email", subject: "Re:", body: r.body },
+        { org_id: org.id, lead_id: p.leadId, channel: "email", status: "draft", subject: "Re:", body: r.body },
       ]));
       await save(db.from("leads").update({ status: "replied" }).eq("id", p.leadId).in("status", ["new", "contacted"]));
       return NextResponse.json(r);
