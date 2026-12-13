@@ -2,7 +2,11 @@
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><circle cx="12" cy="12" r="10" stroke={dark ? "#4c12a1" : "#fff"} strokeWidth="2"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z" fill={dark ? "#4c12a1" : "#cfbaf0"}/></svg>
+      <svg width="24" height="24" viewBox="163 93 382 382" aria-hidden>
+        <path fill={dark ? "#35008e" : "#fff"} d="M541 215C508 143 437 95 358 95C251 95 165 180 165 286C165 362 211 428 282 459L353 404C287 402 235 351 235 285C235 218 289 164 357 164C399 164 435 183 458 215Z"/>
+        <path fill={dark ? "#22004f" : "#cfbaf0"} d="M448 356H541C505 428 434 471 354 472L300 471C351 435 405 395 448 356Z"/>
+        <path fill={dark ? "#500bd4" : "#cfbaf0"} d="M361 203C364 207 366 216 369 227C379 262 395 274 429 282L446 287L429 292C395 301 379 316 369 350L361 371L353 350C343 316 328 301 294 292L277 287L294 282C328 274 343 262 353 227C356 216 358 207 361 203Z"/>
+      </svg>
       <span className="display text-[17px] uppercase tracking-[0.18em]">ClientScout</span>
     </span>
   );
