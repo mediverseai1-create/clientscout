@@ -163,6 +163,16 @@ end $$;
 revoke execute on function public.consume_ai_credit(uuid) from public, anon;
 grant execute on function public.consume_ai_credit(uuid) to authenticated, service_role;
 
+-- Table permissions. RLS above still decides which rows each user can touch.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.leads, public.campaigns, public.messages, public.meetings, public.calls,
+  public.knowledge, public.ads, public.conversations, public.visits to authenticated;
+grant select, update on public.organizations to authenticated;
+grant select on public.memberships, public.subscriptions, public.usage to authenticated;
+grant all on public.organizations, public.memberships, public.subscriptions, public.usage, public.leads, public.campaigns,
+  public.messages, public.meetings, public.calls, public.knowledge, public.ads, public.conversations, public.visits,
+  public.inquiries to service_role;
+
 -- Private file storage: files live under <org_id>/<name>.
 insert into storage.buckets(id, name, public, file_size_limit) values ('documents','documents',false, 2097152) on conflict do nothing;
 create policy docs_rw on storage.objects for all to authenticated

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { browser } from "@/lib/supabase/client";
 import { parseCsv } from "@/lib/csv";
-import { plans, payLinks, offers, type PlanKey } from "@/lib/plans";
+import { plans, payLinks, offers, prices, type PlanKey } from "@/lib/plans";
 import { useOrg } from "./shell";
 import { ai, cell, CrudTable, FieldInput, toRecord, useRows, type Field, type Row } from "./table";
 
@@ -399,8 +399,10 @@ export function Billing() {
         {sub.current_period_end && <p className="mt-2 text-xs text-muted">Paid period ends {new Date(sub.current_period_end).toLocaleDateString()}</p>}
       </div>
       <div className="grid gap-3 md:grid-cols-3">{offers.map((o) => {
-        const link = payLinks[o.key];
-        return <div key={o.key} className="card p-5"><h3 className="text-xl">{o.title}</h3><p className="my-2 text-sm text-muted">{plans[o.key].credits} AI credits per month</p>
+        const base = payLinks[o.key];
+        // Stripe records these on the payment, so it can be matched to this workspace.
+        const link = base && `${base}?client_reference_id=${org.id}&prefilled_email=${encodeURIComponent(email)}`;
+        return <div key={o.key} className="card p-5"><h3 className="text-xl">{o.title}</h3><p className="my-2 text-sm text-muted">${prices[o.key]} per month · {plans[o.key].credits} AI credits</p>
           {sub.plan === o.key && active ? <p className="text-sm font-bold text-leaf">Your plan</p> : link
             ? <a className="btn btn-brand btn-sm" target="_blank" rel="noreferrer" href={link}>Pay to upgrade</a>
             : <Link className="btn btn-line btn-sm" href="/contact-us">Talk to sales</Link>}</div>;

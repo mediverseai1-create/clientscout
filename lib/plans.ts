@@ -9,6 +9,8 @@ export const payLinks: Partial<Record<PlanKey, string | undefined>> = {
   bundle: process.env.NEXT_PUBLIC_PAY_LINK_BUNDLE,
   inbound: process.env.NEXT_PUBLIC_PAY_LINK_INBOUND,
 };
+// Monthly prices in USD. They must match the amounts set on the Stripe payment links.
+export const prices = { inbound: 47, outbound: 57, bundle: 97 } as const;
 export const offers = [
   { key: "outbound" as const, who: ["nova"] as const, title: "Outbound Scout", text: "Research and drafting for cold, warm and reactivation plays.", head: "What Nova does:", points: ["Scores leads with reasons", "Plans multi-step campaigns", "Drafts email and LinkedIn messages", "Suggests replies", "Writes call talking points"] },
   { key: "bundle" as const, who: ["nova", "miles"] as const, title: "Outbound + Inbound", text: "Both scouts working from the same knowledge and lead records.", head: "Together:", points: ["Miles answers website visitors", "Chats become lead records", "Nova drafts the follow-up", "Shared knowledge base", "Highest AI credit limit"] },

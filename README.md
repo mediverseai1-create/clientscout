@@ -12,7 +12,7 @@ npm run dev
 `npm run build`, `npm test` (database isolation and CSV checks), `npm run typecheck` (after a build).
 
 ## Supabase setup
-1. Create a project, open the SQL editor and run `supabase/schema.sql` once.
+1. Create a project, open the SQL editor and run `supabase/schema.sql` once. (If you ran an older copy and see "permission denied", run `supabase/grants.sql`.)
 2. Authentication > URL configuration: set **Site URL** to your domain and add `https://YOUR-DOMAIN/auth/callback` (and `http://localhost:3000/auth/callback`) to **Redirect URLs**.
 3. Copy the project URL, anon key and service-role key into the environment variables.
 
@@ -38,6 +38,8 @@ npm run dev
 Docs: https://docs.hostinger.com/node.js/overview-1/next
 
 ## Activating a paid plan
+Prices: Inbound $47, Outbound $57, both $97 per month (Stripe names them Starter, Plus, Pro). The current links are **test mode**; swap in live links before charging customers. In Stripe, the payment's `client_reference_id` is the workspace ID.
+
 Payment is **not** verified automatically. After you confirm a payment in your provider, run in the Supabase SQL editor (the customer's workspace ID is shown on their Billing page):
 ```sql
 update public.subscriptions
