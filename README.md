@@ -31,7 +31,7 @@ npm run dev
 
 ## Deploy on Hostinger (Node.js Web App)
 1. hPanel > Websites > Add website > Node.js Web App > import this GitHub repository, branch `main`.
-2. Framework: Next.js. Node version: **22.x** or 24.x. Install: `npm install`. Build: `npm run build`. Start: `npm run start`.
+2. Framework: Next.js. Node version: **22.x** or 24.x (20 does not work). Install: `npm install`. Build: `npm run build` (uses Webpack, because Hostinger's Linux is too old for Turbopack). Start: `npm run start`.
 3. Add the environment variables above, then deploy. Pushes to `main` redeploy.
 4. Custom domain: attach it to the web app in hPanel. If the domain is registered elsewhere, point its DNS records to the values hPanel shows, keep existing MX/TXT records, then enable SSL. Update `NEXT_PUBLIC_SITE_URL` and the Supabase URLs, and redeploy.
 
